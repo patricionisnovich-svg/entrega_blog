@@ -1,4 +1,6 @@
 from django.shortcuts import get_object_or_404, render, redirect
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect
 
 from .forms import PostForm
 from .models import Post
@@ -16,6 +18,7 @@ def lista_posts(request):
     }
     return render(request, "posts/lista_posts.html", context)
 
+@login_required
 def crear_post(request):
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES)
@@ -36,6 +39,7 @@ def detalle_post(request, slug):
         "post": post
     })
 
+@login_required
 def editar_post(request, slug):
     post = get_object_or_404(Post, slug=slug)
     if request.method == "POST":
@@ -52,6 +56,7 @@ def editar_post(request, slug):
         "texto_boton": "Guardar cambios"
     })
 
+@login_required
 def eliminar_post(request, slug):
     post = get_object_or_404(Post, slug=slug)
     if request.method == "POST":
