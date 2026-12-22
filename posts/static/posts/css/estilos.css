@@ -53,4 +53,34 @@ body {
     object-fit: cover;
 }
 
+.mensajes {
+    margin: 20px 0;
+}
+
+.mensaje {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.mensaje.success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.mensaje.error {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.mensaje.warning {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.mensaje.info {
+    background-color: #cff4fc;
+    color: #055160;
+}
+
 

@@ -6,6 +6,11 @@
 {% block content %}
     <h1>Listado de posts</h1>
 
+    <form method="get">
+        <input type="text" name="q" placeholder="Buscar posts..." value="{{ busqueda }}" />
+        <button type="submit">Buscar</button>
+    </form>
+
     <a href="{% url 'crear_post' %}">Crear nuevo post</a>
 
     {% for post in posts %}

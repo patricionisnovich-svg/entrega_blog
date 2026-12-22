@@ -1,9 +1,9 @@
 from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
-
+from django.contrib import messages
 from .forms import PostForm
 from .models import Post
+from django.db.models import Q
 
 def inicio(request):
     return render(request, 'posts/inicio.html')
@@ -12,11 +12,14 @@ def acercade(request):
     return render(request, 'posts/acerca.html')
 
 def lista_posts(request):
-    posts = Post.objects.filter(estado="publicado").order_by("-fecha_creacion")
-    context = {
-        "posts": posts
-    }
-    return render(request, "posts/lista_posts.html", context)
+    busqueda = request.GET.get('q')
+    posts = Post.objects.filter(ESTADO="Publicado").order_by('-fecha_creacion')
+    if busqueda:
+        posts = posts.filter(Q(titulo__icontains=busqueda) | Q(contenido__icontains=busqueda))
+    return render(request, 'posts/lista_posts.html', {
+        'posts': posts,
+        'busqueda': busqueda,
+    })
 
 @login_required
 def crear_post(request):
@@ -24,6 +27,7 @@ def crear_post(request):
         form = PostForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
+            messages.success(request, "Post creado con éxito.")
             return redirect("lista_posts")
     else:
         form = PostForm()
@@ -46,6 +50,7 @@ def editar_post(request, slug):
         form = PostForm(request.POST, request.FILES, instance=post)
         if form.is_valid():
             form.save()
+            messages.success(request, "Post actualizado con éxito.")
             return redirect("detalle_post", slug=post.slug)
     else:
         form = PostForm(instance=post)
@@ -61,6 +66,7 @@ def eliminar_post(request, slug):
     post = get_object_or_404(Post, slug=slug)
     if request.method == "POST":
         post.delete()
+        messages.success(request, "Post eliminado con éxito.")
         return redirect("lista_posts")
     return render(request, "posts/post_confirm_delete.html", {
         "post": post

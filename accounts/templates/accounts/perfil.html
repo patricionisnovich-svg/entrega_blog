@@ -12,7 +12,12 @@
 
     <p><strong>Usuario:</strong> {{ user.username }}</p>
     <p><strong>Email:</strong> {{ user.email }}</p>
-    <p><strong>Biografía:</strong> {{ perfil.biografia }}</p>
+    <p><strong>Biografía:</strong></p>
+    {% if perfil.biografia %}
+    <p>{{ perfil.biografia }}</p>
+       {% else %}
+    <p>Este usuario todavía no agregó una biografía.</p>
+       {% endif %}
 
     {% if perfil.link_web %}
         <p>
