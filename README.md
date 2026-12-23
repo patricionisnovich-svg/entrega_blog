@@ -1,82 +1,156 @@
-# Blog con Django
+# Blog Web - Proyecto Final Python y Django
 
-Blog web hecho con Django como entrega final del curso de Python. Permite crear, ver, editar y eliminar posts con imagen, y tiene registro e inicio de sesión de usuarios.
+## Descripción
 
-## Cómo ejecutar el proyecto
+Aplicación web de tipo blog desarrollada con Python y Django como proyecto final del curso de Python. Permite a los usuarios registrarse, iniciar sesión y gestionar publicaciones desde una interfaz web.
 
-1. Clonar el repositorio y entrar a la carpeta:
-   ```
-   git clone https://github.com/patricionisnovich-svg/entrega_blog
-   cd entrega_blog
-   ```
-2. Crear y activar el entorno virtual:
-   ```
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   ```
-   En Linux o macOS: `source venv/bin/activate`
-3. Instalar las dependencias:
-   ```
-   pip install -r requirements.txt
-   ```
-4. Crear la base de datos:
-   ```
-   python manage.py migrate
-   ```
-5. Iniciar el servidor:
-   ```
-   python manage.py runserver
-   ```
-6. Abrir `http://127.0.0.1:8000/` en el navegador.
+El proyecto incluye un sistema de autenticación, perfiles de usuario, gestión de publicaciones e imágenes, y búsqueda de contenido.
 
-## Operaciones CRUD disponibles
+## Tecnologías utilizadas
 
-- **Crear:** menú "Crear post" (formulario con título, contenido, autor, estado e imagen).
-- **Leer:** "Posts" muestra el listado, y al tocar un título se abre el detalle del post.
-- **Actualizar:** desde el detalle del post se puede editar.
-- **Eliminar:** desde el detalle del post, con una pantalla de confirmación.
+- Python
+- Django
+- SQLite
+- HTML5
+- CSS3
+- Bootstrap
+- Pillow
+- python-decouple
 
-El listado y el detalle son públicos. Crear, editar y eliminar requieren iniciar sesión.
+## Funcionalidades principales
 
-## App accounts: registro, login y perfil
+### Publicaciones
+- Listado de publicaciones.
+- Visualización del detalle de cada publicación.
+- Creación de nuevas publicaciones.
+- Edición y eliminación de publicaciones.
+- Carga y visualización de imágenes.
+- Soporte para publicaciones sin imagen.
 
-La app `accounts` maneja los usuarios del blog:
+### Usuarios
+- Registro de nuevos usuarios.
+- Inicio y cierre de sesión.
+- Visualización y edición del perfil.
+- Carga de imagen de perfil.
+- Diferenciación entre usuarios autenticados y visitantes.
 
-- **Registro:** formulario para crear una cuenta nueva.
-- **Login y logout:** inicio y cierre de sesión con el sistema de autenticación de Django.
-- **Perfil:** cada usuario tiene un perfil asociado. Se crea automáticamente al registrarse un usuario nuevo.
-- **Rutas protegidas:** si se intenta entrar a `/crear/`, o editar o eliminar un post sin estar logueado, se redirige a `/accounts/login/`.
+### Seguridad y acceso
+- Protección de las rutas de creación, edición y eliminación de publicaciones.
+- Protección de la edición del perfil.
+- Acceso restringido a determinadas funcionalidades para usuarios no autenticados.
 
-## Manejo de imágenes
+### Búsqueda
+- Búsqueda de publicaciones por título o contenido.
+- Visualización de resultados de búsqueda.
+- Mensaje informativo cuando no existen coincidencias.
 
-- El modelo `Post` tiene un campo `imagen` (`ImageField`) que guarda los archivos en `media/posts/`.
-- En `settings.py` se configuró:
-  ```python
-  MEDIA_URL = '/media/'
-  MEDIA_ROOT = BASE_DIR / 'media'
-  ```
-- En `blog_project/urls.py` se agregó la ruta para servir los archivos subidos mientras `DEBUG = True`.
-- Si un post no tiene imagen, se muestra una imagen por defecto que está en `posts/static/posts/img/default-post.png`.
+## Instalación y ejecución
 
-## Dependencias nuevas
+Para ejecutar el proyecto localmente, seguir los siguientes pasos.
 
-- **Pillow:** necesaria para que Django maneje el campo `ImageField`. Está incluida en `requirements.txt`.
+### 1. Clonar el repositorio
 
-## Cómo probar el proyecto
+```bash
+git clone https://github.com/patricionisnovich-svg/entrega_blog.git
+```
 
-**Registro, login y perfil**
-1. Entrar a la página de registro y crear un usuario nuevo.
-2. Iniciar sesión con ese usuario.
-3. Verificar que el perfil del usuario existe, sin haberlo creado a mano.
+Ingresar a la carpeta del proyecto:
 
-**Seguridad**
-1. Cerrar sesión.
-2. Intentar abrir `http://127.0.0.1:8000/crear/`: tiene que redirigir a `/accounts/login/`.
-3. Intentar editar o eliminar un post desde su URL: la redirección es la misma.
+```bash
+cd entrega_blog
+```
 
-**Carga de imágenes**
-1. Con la sesión iniciada, entrar a "Crear post".
-2. Completar el formulario y elegir una imagen.
-3. Guardar y abrir el post desde el listado: se muestra la imagen subida.
-4. Crear otro post sin imagen: se muestra la imagen por defecto.
-5. Verificar que el archivo subido aparezca en la carpeta `media/posts/`.
+### 2. Crear un entorno virtual
+
+```bash
+python -m venv venv
+```
+
+### 3. Activar el entorno virtual
+
+En Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+En Linux o macOS:
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Instalar las dependencias
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configurar las variables de entorno
+
+Si el proyecto utiliza variables de entorno, crear un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example`.
+
+Completar las variables necesarias para ejecutar la aplicación.
+
+### 6. Aplicar las migraciones
+
+```bash
+python manage.py migrate
+```
+
+### 7. Crear un superusuario (opcional)
+
+Para acceder al panel administrativo de Django:
+
+```bash
+python manage.py createsuperuser
+```
+
+### 8. Iniciar el servidor
+
+```bash
+python manage.py runserver
+```
+
+Abrir el navegador e ingresar a:
+
+http://127.0.0.1:8000/
+
+## Estructura del proyecto
+
+```text
+entrega_blog/
+│
+├── accounts/
+│   ├── migrations/
+│   ├── templates/
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
+│
+├── posts/
+│   ├── migrations/
+│   ├── templates/
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
+│
+├── blog_project/
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── media/
+├── manage.py
+├── requirements.txt
+├── .gitignore
+├── .env.example
+└── README.md
+```
+
+## Autor
+
+**Patricio Nisnovich**
+
+Proyecto desarrollado como entrega final del curso de Python.
+
