@@ -13,7 +13,7 @@ def acercade(request):
 
 def lista_posts(request):
     busqueda = request.GET.get('q')
-    posts = Post.objects.filter(ESTADO="Publicado").order_by('-fecha_creacion')
+    posts = Post.objects.filter(estado="publicado").order_by('-fecha_creacion')
     if busqueda:
         posts = posts.filter(Q(titulo__icontains=busqueda) | Q(contenido__icontains=busqueda))
     return render(request, 'posts/lista_posts.html', {
